@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="infrangible_cms_storage_download" class="Infrangible\CmsStorageDownload\Block\Downloads">
+        <label translate="true">File Downloads</label>
+        <description translate="true">Shows the files of a folder of the media gallery for download.</description>
+        <parameters>
+            <parameter name="folder" xsi:type="select" required="true" visible="true" source_model="Infrangible\CmsStorageDownload\Model\Config\Source\Folder">
+                <label translate="true">Folder</label>
+            </parameter>
+            <parameter name="title" xsi:type="text" visible="true">
+                <label translate="true">Title</label>
+            </parameter>
+            <parameter name="show_files" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Show Files</label>
+            </parameter>
+            <parameter name="sorting" xsi:type="select" visible="true" source_model="Infrangible\CmsStorageDownload\Model\Config\Source\Sorting">
+                <label translate="true">Sort By</label>
+                <depends>
+                    <parameter name="show_files" value="1"/>
+                </depends>
+            </parameter>
+            <parameter name="show_date" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Show Date</label>
+                <depends>
+                    <parameter name="show_files" value="1"/>
+                </depends>
+            </parameter>
+            <parameter name="show_size" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Show Size</label>
+                <depends>
+                    <parameter name="show_files" value="1"/>
+                </depends>
+            </parameter>
+            <parameter name="show_selection" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Select Files for Download</label>
+                <depends>
+                    <parameter name="show_files" value="1"/>
+                </depends>
+            </parameter>
+            <parameter name="show_archive" xsi:type="select" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Download All Files as ZIP</label>
+                <depends>
+                    <parameter name="show_files" value="1"/>
+                </depends>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

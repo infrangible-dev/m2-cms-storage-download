@@ -1,0 +1,53 @@
+{
+    "name": "infrangible/m2-cms-storage-download",
+    "description": "Widget that offers the files of a media gallery folder for download, one by one, selected or all as ZIP file.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "Magento",
+        "Magento 2",
+        "Adobe Commerce",
+        "Content",
+        "File downloads",
+        "Download area",
+        "Product manuals",
+        "PDF downloads",
+        "ZIP download"
+    ],
+    "homepage": "https://www.infrangible.dev/modules/cms-storage-download",
+    "authors": [
+        {
+            "name": "Andreas Knollmann",
+            "email": "a.knollmann@seak.dev",
+            "homepage": "https://www.seak.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-intl": "*",
+        "ext-zip": "*",
+        "fewedev/base": "~2.4.3",
+        "infrangible/m2-foundation": "~3.0.3",
+        "magento/framework": "~103.0.6",
+        "magento/module-cms": "~104.0.6",
+        "magento/module-config": "~101.2.6",
+        "magento/module-widget": "~101.2.6",
+        "psr/log": "~2.0.0||~3.0.0"
+    },
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "Infrangible\\CmsStorageDownload\\": "src"
+        }
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
+    },
+    "suggest": {
+        "infrangible/m2-cms-storage": "Allows uploading MP4, PDF, SVG, WebP and ZIP files in the media gallery"
+    }
+}
