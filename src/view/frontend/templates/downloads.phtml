@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CmsStorageDownload\Block\Downloads;
+use Magento\Framework\Escaper;
+
+/** @var Downloads $block */
+/** @var Escaper $escaper */
+
+$isSelectable = $block->isEnabled('show_files') && $block->isEnabled('show_selection');
+?>
+<form class="cms-storage-download" action="<?= $escaper->escapeUrl($block->getArchiveUrl()) ?>" method="get">
+    <?php if ($block->getTitle() !== ''): ?>
+        <h3 class="cms-storage-download-title"><?= $escaper->escapeHtml($block->getTitle()) ?></h3>
+    <?php endif; ?>
+    <input type="hidden" name="folder" value="<?= $escaper->escapeHtmlAttr($block->getFolder()) ?>">
+    <input type="hidden" name="signature" value="<?= $escaper->escapeHtmlAttr($block->getSignature()) ?>">
+    <?php if ($block->isEnabled('show_files')): ?>
+        <ul class="cms-storage-download-files">
+            <?php foreach ($block->getFiles() as $file): ?>
+                <li class="cms-storage-download-file">
+                    <?php if ($isSelectable): ?>
+                        <input type="checkbox" name="files[]" value="<?= $escaper->escapeHtmlAttr($file->name) ?>"
+                               aria-label="<?= $escaper->escapeHtmlAttr(__('Select %1', $file->name)) ?>">
+                    <?php endif; ?>
+                    <span class="cms-storage-download-type" aria-hidden="true"><?=
+                        $escaper->escapeHtml($file->getType())
+                    ?></span>
+                    <a class="cms-storage-download-name" href="<?= $escaper->escapeUrl($block->getFileUrl($file)) ?>"
+                       download><?= $escaper->escapeHtml($file->name) ?></a>
+                    <?php if ($block->isEnabled('show_date')): ?>
+                        <span class="cms-storage-download-date"><?=
+                            $escaper->escapeHtml($block->getFileDate($file))
+                        ?></span>
+                    <?php endif; ?>
+                    <?php if ($block->isEnabled('show_size')): ?>
+                        <span class="cms-storage-download-size"><?=
+                            $escaper->escapeHtml($block->getFileSize($file))
+                        ?></span>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+    <?php if ($isSelectable): ?>
+        <button type="submit" class="action secondary"><span><?=
+            $escaper->escapeHtml(__('Download selected files'))
+        ?></span></button>
+    <?php elseif ($block->isEnabled('show_archive') || ! $block->isEnabled('show_files')): ?>
+        <button type="submit" class="action secondary"><span><?=
+            $escaper->escapeHtml(__('Download all files (%1, %2)', count($block->getFiles()), $block->getTotalSize()))
+        ?></span></button>
+    <?php endif; ?>
+</form>
