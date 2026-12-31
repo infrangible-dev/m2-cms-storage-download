@@ -10,9 +10,9 @@ declare(strict_types=1);
 
 namespace Infrangible\CmsStorageDownload\Model\Config\Source;
 
+use Exception;
 use Infrangible\CmsStorageDownload\Model\Folders;
 use Magento\Framework\Data\OptionSourceInterface;
-use Magento\Framework\Exception\LocalizedException;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -38,7 +38,7 @@ class Folder implements OptionSourceInterface
     {
         try {
             $paths = $this->folders->getPaths();
-        } catch (LocalizedException $exception) {
+        } catch (Exception $exception) {
             $this->logging->error($exception);
 
             $paths = [];

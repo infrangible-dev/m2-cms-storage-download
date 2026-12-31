@@ -10,12 +10,12 @@ declare(strict_types=1);
 
 namespace Infrangible\CmsStorageDownload\Block;
 
+use Exception;
 use FeWeDev\Base\Variables;
 use Infrangible\CmsStorageDownload\Model\File;
 use Infrangible\CmsStorageDownload\Model\Folders;
 use Infrangible\CmsStorageDownload\Model\SizeFormatter;
 use IntlDateFormatter;
-use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
@@ -71,7 +71,7 @@ class Downloads extends Template implements BlockInterface
         if ($this->files === null) {
             try {
                 $this->files = $this->folders->getFiles($this->getFolder(), $this->getText('sorting'));
-            } catch (LocalizedException $exception) {
+            } catch (Exception $exception) {
                 $this->_logger->error($exception);
 
                 $this->files = [];

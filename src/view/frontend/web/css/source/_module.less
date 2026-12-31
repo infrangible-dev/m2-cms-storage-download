@@ -1,6 +1,9 @@
 /**
  */
 
+@cms-storage-download__border-color: #ccc;
+@cms-storage-download__type-background: #f0f0f0;
+
 .cms-storage-download {
     margin-bottom: 20px;
 }
@@ -13,7 +16,7 @@
 
 .cms-storage-download-file {
     align-items: center;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid @cms-storage-download__border-color;
     display: flex;
     gap: 10px;
     margin: 0;
@@ -21,7 +24,7 @@
 }
 
 .cms-storage-download-type {
-    background: #f0f0f0;
+    background: @cms-storage-download__type-background;
     border-radius: 3px;
     font-size: 11px;
     min-width: 40px;

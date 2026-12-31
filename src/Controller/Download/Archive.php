@@ -82,7 +82,6 @@ class Archive implements HttpGetActionInterface
      * @param string $folder
      *
      * @return File[]
-     * @throws Exception
      */
     private function getFiles(string $folder): array
     {
