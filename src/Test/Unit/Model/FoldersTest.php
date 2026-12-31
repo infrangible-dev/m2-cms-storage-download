@@ -16,8 +16,6 @@ use Infrangible\CmsStorageDownload\Model\File;
 use Infrangible\CmsStorageDownload\Model\FileFactory;
 use Infrangible\CmsStorageDownload\Model\Folders;
 use Magento\Framework\Encryption\EncryptorInterface;
-use Magento\Framework\Exception\FileSystemException;
-use Magento\Framework\Exception\ValidatorException;
 use Magento\Framework\Filesystem;
 use Magento\Framework\Filesystem\Directory\ReadInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -45,8 +43,6 @@ class FoldersTest extends TestCase
      * Hidden folders and the ones outside of the gallery are not offered.
      *
      * @return void
-     * @throws FileSystemException
-     * @throws ValidatorException
      */
     public function testPaths(): void
     {
@@ -60,8 +56,6 @@ class FoldersTest extends TestCase
      * The files are sorted, without folders and hidden files.
      *
      * @return void
-     * @throws FileSystemException
-     * @throws ValidatorException
      */
     public function testFiles(): void
     {
@@ -81,8 +75,6 @@ class FoldersTest extends TestCase
      *
      * @dataProvider getForbiddenPaths
      * @return void
-     * @throws FileSystemException
-     * @throws ValidatorException
      */
     #[DataProvider('getForbiddenPaths')]
     public function testForbiddenPath(string $path): void

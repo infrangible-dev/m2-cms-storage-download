@@ -14,8 +14,6 @@ use FeWeDev\Base\Variables;
 use Infrangible\CmsStorageDownload\Model\Config\Source\Sorting;
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Encryption\EncryptorInterface;
-use Magento\Framework\Exception\FileSystemException;
-use Magento\Framework\Exception\ValidatorException;
 use Magento\Framework\Filesystem;
 use Magento\Framework\Filesystem\Directory\ReadInterface;
 
@@ -45,8 +43,6 @@ class Folders
      * Returns the paths of all folders.
      *
      * @return string[]
-     * @throws FileSystemException
-     * @throws ValidatorException
      */
     public function getPaths(): array
     {
@@ -78,8 +74,6 @@ class Folders
      * @param string $sorting see Sorting
      *
      * @return File[] empty if the folder does not exist
-     * @throws FileSystemException
-     * @throws ValidatorException
      */
     public function getFiles(string $path, string $sorting = Sorting::NAME): array
     {
