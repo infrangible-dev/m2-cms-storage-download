@@ -36,6 +36,9 @@ The ZIP files need the media directory on the server; they do not work with remo
 - Magento Open Source or Adobe Commerce 2.4.6 or newer
 - PHP 8.1 or newer
 
+The module works with Luma and with the Hyvä theme. Generate the styles of the Hyvä theme again after the installation
+(`bin/magento hyva:config:generate`, then `npm run build` in the folder `web/tailwind` of the theme).
+
 ## Installation
 
 ```bash

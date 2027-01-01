@@ -2,7 +2,7 @@
     "name": "infrangible/m2-cms-storage-download",
     "description": "Widget that offers the files of a media gallery folder for download, one by one, selected or all as ZIP file.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "keywords": [
         "Magento",

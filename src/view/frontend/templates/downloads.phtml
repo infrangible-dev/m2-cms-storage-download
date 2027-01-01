@@ -50,11 +50,11 @@ $isSelectable = $block->isEnabled('show_files') && $block->isEnabled('show_selec
         </ul>
     <?php endif; ?>
     <?php if ($isSelectable): ?>
-        <button type="submit" class="action secondary"><span><?=
+        <button type="submit" class="action secondary btn btn-secondary"><span><?=
             $escaper->escapeHtml(__('Download selected files'))
         ?></span></button>
     <?php elseif ($block->isEnabled('show_archive') || ! $block->isEnabled('show_files')): ?>
-        <button type="submit" class="action secondary"><span><?=
+        <button type="submit" class="action secondary btn btn-secondary"><span><?=
             $escaper->escapeHtml(__('Download all files (%1, %2)', count($block->getFiles()), $block->getTotalSize()))
         ?></span></button>
     <?php endif; ?>
